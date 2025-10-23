@@ -1,0 +1,401 @@
+/* Container for the root element */
+#root {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Form builder container for holding components */
+  .form-builder-container {
+    position: relative; /* Ensure the login/signup button is positioned relative to this container */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    padding-top: 60px; /* Add padding top to give space for login/signup button */
+  }
+  
+  /* Section for the available components */
+  .component-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 30px;
+    width: 100%;
+    color: #333;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Title styling for components */
+  .component-section h3 {
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #333;
+    font-weight: 600;
+  }
+  
+  /* Available component boxes */
+  .draggable-component {
+    background-color: #ffffff;
+    border: 2px solid #ddd;
+    padding: 15px 20px;
+    margin: 15px;
+    border-radius: 8px;
+    cursor: grab;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Hover effect for draggable components */
+  .draggable-component:hover {
+    transform: translateY(-5px);
+    background-color: #f1f1f1;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Styling for individual components in the form builder */
+  .component-item {
+    padding: 12px 18px;
+    margin: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 150px;
+    font-size: 14px;
+    text-align: center;
+    transition: transform 0.2s ease, background-color 0.3s;
+  }
+  
+  .component-item:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-3px);
+  }
+  
+  /* Buttons for adding new components */
+  .add-frame-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .add-frame-btn:hover {
+    background-color: #45a049;
+  }
+  
+  /* Box styling for form frames */
+  .frame {
+    border: 2px dashed #bbb;
+    min-height: 200px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+  }
+  
+  /* When a component is dragged over a frame */
+  .frame.over {
+    background-color: #e0f7fa;
+  }
+  
+  /* Form field containers */
+  .form-field {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  /* Input and text area styling */
+  input,
+  textarea {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+  
+  input:focus,
+  textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+  }
+  
+  /* Label styling */
+  label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  /* PDF Viewer styling */
+  .pdf-viewer {
+    width: 100%;
+    padding: 10px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .pdf-page {
+    margin-bottom: 10px;
+    display: block;
+    width: 100%;
+  }
+  
+  .pdf-viewer canvas {
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  .pdf-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .pdf-container canvas {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  
+  .pdf-section {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    margin-top: 30px;
+    border: 2px dashed #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #fff;
+  }
+  
+  .pdf-section input[type="file"] {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    
+    transition: background-color 0.3s ease;
+  }
+  
+  .pdf-section input[type="file"]:hover {
+    background-color: #e9e9e9;
+  }
+  
+  .pdf-container:empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: #888;
+  }
+  
+  /* Preview and download button styling */
+  .preview-download-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  
+  .preview-btn,
+  .download-btn {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .preview-btn:hover,
+  .download-btn:hover {
+    background-color: #45a049;
+  }
+  
+  .download-btn {
+    background-color: #008CBA;
+  }
+  
+  .download-btn:hover {
+    background-color: #007B9D;
+  }
+  
+  .pdf-section .pdf-container {
+    min-height: 500px;
+    border: 2px dashed #007B9D;
+    background-color: #f9f9f9;
+  }
+  
+  /* Signature popup styling */
+  .signature-popup {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 25px;
+    background: #fff;
+    border: 2px solid #ccc;
+    z-index: 1000;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+  }
+  
+  .signature-popup textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    resize: vertical;
+  }
+  
+  .signature-popup input[type="file"] {
+    margin-top: 15px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  .signature-popup button {
+    margin-top: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .signature-popup button:hover {
+    background-color: #45a049;
+  }
+  
+  /* Tooltip animation */
+  .signature-tooltip {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #ccc;
+    z-index: 1000;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .form-builder-container {
+      margin: 15px;
+    }
+  
+    .component-section {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .preview-download-container {
+      flex-direction: column;
+    }
+  
+    .draggable-component {
+      padding: 15px;
+      width: 90%;
+      text-align: center;
+    }
+  
+    .pdf-section {
+      width: 100%;
+    }
+  
+    .pdf-container {
+      max-width: 100%;
+    }
+  
+    .pdf-section .pdf-container {
+      min-height: 300px;
+    }
+  
+    .signature-popup {
+      width: 85%;
+      padding: 20px;
+    }
+  }
+  
+  /* Add this style for the Login/Signup button positioning */
+  .login-signup-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    z-index: 100;
+  }
+  
+  .login-signup-toggle-btn:hover {
+    background-color: #45a049;
+  }
+  

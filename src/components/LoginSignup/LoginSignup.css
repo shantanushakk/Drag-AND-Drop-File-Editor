@@ -1,0 +1,116 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    width: 100%;
+    max-width: 600px;
+    background-color: #fff;
+    padding: 40px 30px; /* Added more padding for better spacing */
+    border-radius: 10px; /* Added rounded corners for a smoother look */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Added a subtle shadow for depth */
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    margin-bottom: 30px; /* Adjusted margin for spacing */
+}
+
+.text {
+    display: flex;
+    align-content: center;
+    color: #3c009d;
+    font-size: 36px; /* Reduced font size for better balance */
+    font-weight: 700;
+}
+
+.underline {
+    width: 61px;
+    height: 6px;
+    background: #3c009d;
+    border-radius: 9px;
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Ensures proper spacing */
+    width: 100%;
+    max-width: 480px;
+    height: 60px; /* Reduced height for better proportion */
+    background: #eaeaea;
+    border-radius: 6px;
+    padding: 0 15px;
+}
+
+.input img {
+    width: 24px; /* Adjusted icon size for consistency */
+    height: 24px;
+}
+
+.input input {
+    flex-grow: 1;
+    height: 40px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #797979;
+    font-size: 16px; /* Slightly smaller font for better readability */
+}
+
+.forgot-password {
+    text-align: center;
+    color: #797979;
+    font-size: 16px;
+}
+
+.forgot-password span {
+    color: #4c00b4;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submit-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px auto;
+    width: 100%;
+}
+
+.submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 220px;
+    height: 59px;
+    color: #fff;
+    background: #4c00b4;
+    border-radius: 50px;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit:hover {
+    background: #3c009d; /* Added hover effect */
+}
+
+.gray{
+    background: #EAEAEA;
+    color: #676767;
+}
